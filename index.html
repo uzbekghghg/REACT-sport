@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js">
+    </script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js">
+    </script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App() {
+    const { useState } = React;
+
+    const [sport, setSport] = useState("");
+    const [name, setName] = useState("");
+
+    const [teams, setTeams] = useState({
+        Football: [],
+        Basketball: [],
+        Tennis: [],
+        Swimming: [],
+        Cycling: []
+    });
+
+    const handleAdd = () => {
+        if (!name || !sport) return;
+
+        setTeams(prev => ({
+            ...prev,
+            [sport]: [...prev[sport], name]
+        }));
+
+        setName("");
+    };
+
+    return (
+        <div class="container">
+            <h1 className="title">SPORT</h1>
+
+            <div class="drop">
+                <select value={sport} onChange={(e) => setSport(e.target.value)}>
+                    <option value="">Join Your Sport Squad!</option>
+                    <option>Football</option>
+                    <option>Basketball</option>
+                    <option>Tennis</option>
+                    <option>Swimming</option>
+                    <option>Cycling</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    placeholder="Type your name..."
+                    className="form-contr"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                />
+
+                <button className="form-btn" onClick={handleAdd}>
+                    Add Me
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="title">Football</div>
+                <div class="subtitle">
+                    {teams.Football.length === 0
+                        ? "Be the first to join!"
+                        : teams.Football.map((player, index) => `${index + 1}. ${player}`).join(", ")
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="title">Basketball</div>
+                <div class="subtitle">
+                    {teams.Basketball.length === 0
+                        ? "Be the first to join!"
+                        : teams.Basketball.map((player, index) => `${index + 1}. ${player}`).join(", ")
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="title">Tennis</div>
+                <div class="subtitle">
+                    {teams.Tennis.length === 0
+                        ? "Be the first to join!"
+                        : teams.Tennis.map((player, index) => `${index + 1}. ${player}`).join(", ")
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="title">Swimming</div>
+                <div class="subtitle">
+                    {teams.Swimming.length === 0
+                        ? "Be the first to join!"
+                        : teams.Swimming.map((player, index) => `${index + 1}. ${player}`).join(", ")
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="title">Cycling</div>
+                <div class="subtitle">
+                    {teams.Cycling.length === 0
+                        ? "Be the first to join!"
+                        : teams.Cycling.map((player, index) => `${index + 1}. ${player}`).join(", ")
+                    }
+                </div>
+            </div>
+        </div>
+    );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+</script></body>
+
+</html>
